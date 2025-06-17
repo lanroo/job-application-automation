@@ -1,0 +1,11 @@
+{sender_name}
+{sender_title}
+
+Phone: {sender_phone}
+Email: {sender_email}
+
+LinkedIn: {linkedin_link}
+GitHub: {github_link}
+Portfolio: {portfolio_link}
+
+Location: {sender_location} 

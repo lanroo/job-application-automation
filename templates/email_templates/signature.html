@@ -1,0 +1,57 @@
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; margin-top: 20px; border-top: 1px solid #dddddd; padding-top: 20px;">
+    <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 500px;">
+        <tr>
+            <td style="padding-bottom: 10px;">
+                <strong style="color: #000000; font-size: 16px;">{sender_name}</strong><br>
+                <span style="color: #666666;">{sender_title}</span>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 10px;">
+                <table cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td style="padding-right: 15px;">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAADWSURBVDiNY2AYBYMRMDIwMDCsX7/+PwMDA8P///8ZGBgYGP78+cPAwMDA8O3bNwYGBgaGHz9+MOzbtw/EZWBiYGBg+P37N8P///8ZGBgYGBhZWFgY/v//z8DIyMjw//9/BkZGRgYmJiYGRkZGBiYmJgZGRkYGFhYWBgYGBoaAgACG////MzAxMTEwMjIyMDMzMzAzMzMwMzMzsDAwMDCws7MzMDAwMLCxsTGwsLAwsLGxMTAzMzMwMzMzMDMzMzAyMjIwMjIyMDIyMjD8//+f4f///wwMDAwM////Z2BgYGAAAJqMSdYP8KhMAAAAAElFTkSuQmCC" alt="Phone" style="vertical-align: middle; margin-right: 5px;">
+                            <a href="tel:{sender_phone}" style="color: #0066cc; text-decoration: none;">{sender_phone}</a>
+                        </td>
+                        <td style="padding-right: 15px;">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAADJSURBVDiNY2AYBaMAABMDAwPD+vXr/zMwMDD8//+fgYGBgeHPnz8MDAwMDN++fWNgYGBg+PHjB8O+ffvAXAYmBgYGht+/fzP8//+fgYGBgYGRhYWF4f///wyMjIwM////Z2BkZGRgYmJiYGRkZGBiYmJgZGRkYGFhYWBgYGAICAhg+P//PwMTExMDIyMjAzMzMwMzMzMDMzMzAwsDAwMDOzs7AwMDAwMbGxsDCwsLAxsbGwMzMzMDMzMzAzMzMwMjIyMDIyMjAyMjIwMA2YxGnm7h8tIAAAAASUVORK5CYII=" alt="Email" style="vertical-align: middle; margin-right: 5px;">
+                            <a href="mailto:{sender_email}" style="color: #0066cc; text-decoration: none;">{sender_email}</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td style="padding-right: 15px;">
+                            <a href="{linkedin_link}" style="color: #0066cc; text-decoration: none;">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAEISURBVDiNlZOxSgNBEIa/2b0khSFpFEEQBCt9A59ArLQTK8HGB7CxsLGx9QEsBUttxFoQGy1E8AEkpAkEQi6Qy+0YOEhyd7kx/s3uzLc7/8wKqsqQUkMVVX0TkTfgHVgFykCz0+kcrq2t3Q4GgyI/FEXR8TzP01rrxXK5/BSG4drKyspeEAQbQRBsVKvVPTFGRMSISPqjUupUKXWqlDoZK6VUSimVUkp9/vR4RKQgIgbAGCNxHEdxHEciYowxBsBaW7DWFqy1BWttgR+y1hY8z/N834/SNM2stYX8KXPOHQGfQNNae+CcO3LOHQGfeYestR2l1HmapmkURbf/+UbnnGu4rtvI+74BxmKcZg2O8sIAAAAASUVORK5CYII=" alt="LinkedIn" style="vertical-align: middle;">
+                                LinkedIn
+                            </a>
+                        </td>
+                        <td style="padding-right: 15px;">
+                            <a href="{github_link}" style="color: #0066cc; text-decoration: none;">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAEXSURBVDiNlZKxSgNBEIa/2b27IBaChcRCsBAEwUoQxFew0VYstRMrwcIHsLGwsbH1ASwDqY2NFoKNFoL4ABJSBIKQy+USxSKQZO+SxH+amWF+Zv5/RFUZUmqooqpvIvIGvAOrQBlodrvdw7W1tdvBYFDkh+I4PvY8z9Naa7FcLj9FUbS2srKyFwTBRhAEG7Va7UCMERExIpL+qJQ6U0qdKaVOx0oplVJKpZRSXz89HhEpiIgBMMaYJEniJEkSETHGGANgrS1YawvW2oK1tsCPWGsLnud5vu9HWZZl1trC/1PmnDsCPoGWtfbAOXfsnDsCPvMOWWs7SqnzLMuyOI5v//ONzjnXdF236fvfHwQinJxm0rAEAAAAAElFTkSuQmCC" alt="GitHub" style="vertical-align: middle;">
+                                GitHub
+                            </a>
+                        </td>
+                        <td>
+                            <a href="{portfolio_link}" style="color: #0066cc; text-decoration: none;">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAADTSURBVDiNY2AYBYMRMDIwMDCsX7/+PwMDA8P///8ZGBgYGP78+cPAwMDA8O3bNwYGBgaGHz9+MOzbtw/EZWBiYGBg+P37N8P///8ZGBgYGBhZWFgY/v//z8DIyMjw//9/BkZGRgYmJiYGRkZGBiYmJgZGRkYGFhYWBgYGBoaAgACG////MzAxMTEwMjIyMDMzMzAzMzMwMzMzsDAwMDCws7MzMDAwMLCxsTGwsLAwsLGxMTAzMzMwMzMzMDMzMzAyMjIwMjIyMDIyMjD8//+f4f///wwMDAwM////Z2BgYGAAANWMSYYwz9oCAAAAAElFTkSuQmCC" alt="Portfolio" style="vertical-align: middle;">
+                                Portfolio
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px; font-size: 12px; color: #666666;">
+                <span style="color: #999999;">Location:</span> {sender_location}
+            </td>
+        </tr>
+    </table>
+</div> 

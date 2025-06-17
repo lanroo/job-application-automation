@@ -1,0 +1,116 @@
+# Job Scraping Configuration
+
+# Global Settings
+global:
+  max_jobs_per_source: 100
+  request_timeout: 30  # seconds
+  retry_attempts: 3
+  retry_delay: 5  # seconds between retries
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+# LinkedIn Settings
+linkedin:
+  enabled: true
+  base_url: "https://www.linkedin.com/jobs/search"
+  rate_limit: 60  # requests per minute
+  search_radius: 50  # km
+  job_types:
+    - "full-time"
+    - "contract"
+    - "remote"
+  experience_levels:
+    - "entry"
+    - "associate"
+    - "mid-senior"
+  industries:
+    - "software"
+    - "information technology"
+    - "computer software"
+
+# Indeed Settings
+indeed:
+  enabled: true
+  base_url: "https://www.indeed.com/jobs"
+  rate_limit: 30  # requests per minute
+  search_radius: 50  # km
+  job_types:
+    - "fulltime"
+    - "contract"
+    - "remote"
+  sort_by: "date"  # date, relevance
+  age: 14  # maximum job age in days
+
+# Wellfound (AngelList) Settings
+wellfound:
+  enabled: true
+  base_url: "https://wellfound.com/jobs"
+  rate_limit: 40  # requests per minute
+  job_types:
+    - "full-time"
+    - "contract"
+  remote_only: true
+  startup_stage:
+    - "seed"
+    - "series_a"
+    - "series_b"
+    - "series_c"
+    - "public"
+
+# Google Jobs Settings
+google_jobs:
+  enabled: true
+  base_url: "https://www.google.com/jobs"
+  rate_limit: 20  # requests per minute
+  search_type: "all"  # all, recent
+  job_types:
+    - "FULL_TIME"
+    - "CONTRACTOR"
+  preferred_companies:
+    - "Google"
+    - "Microsoft"
+    - "Amazon"
+    - "Meta"
+    - "Apple"
+    - "Netflix"
+    - "Spotify"
+    - "Nubank"
+
+# Custom Company Career Pages
+custom_sources:
+  enabled: true
+  companies:
+    spotify:
+      enabled: true
+      base_url: "https://www.spotify.com/us/jobs"
+      rate_limit: 10
+    nubank:
+      enabled: true
+      base_url: "https://nubank.com.br/careers"
+      rate_limit: 10
+    stripe:
+      enabled: true
+      base_url: "https://stripe.com/jobs"
+      rate_limit: 10
+
+# Proxy Settings (optional)
+proxy:
+  enabled: false
+  type: "http"  # http, socks5
+  host: "proxy.example.com"
+  port: 8080
+  username: "proxy_user"
+  password: "proxy_pass"
+
+# Browser Automation Settings (for JavaScript-rendered sites)
+selenium:
+  enabled: true
+  browser: "chrome"  # chrome, firefox
+  headless: true
+  timeout: 30  # seconds
+  window_size: "1920x1080"
+  download_path: "data/downloads"
+  chrome_options:
+    - "--no-sandbox"
+    - "--disable-dev-shm-usage"
+    - "--disable-gpu"
+    - "--disable-extensions" 

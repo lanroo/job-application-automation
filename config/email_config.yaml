@@ -1,0 +1,126 @@
+# Email Configuration
+
+# Email Templates
+templates:
+  default:
+    subject: "Application for {position} position at {company}"
+    path: "templates/email_templates/default_template.html"
+    variables:
+      - position
+      - company
+      - matching_skills
+      - years_experience
+      - portfolio_link
+      - github_link
+      - linkedin_link
+  
+  follow_up:
+    subject: "Following up on {position} application at {company}"
+    path: "templates/email_templates/follow_up_template.html"
+    variables:
+      - position
+      - company
+      - original_application_date
+      - additional_achievements
+
+  thank_you:
+    subject: "Thank you for considering my application - {position} at {company}"
+    path: "templates/email_templates/thank_you_template.html"
+    variables:
+      - position
+      - company
+      - interviewer_name
+      - interview_date
+
+# Sender Information
+sender:
+  name: "Your Full Name"
+  email: "your.email@example.com"
+  title: "Full Stack Developer"
+  phone: "+1234567890"
+  location: "City, Country"
+  portfolio: "https://yourportfolio.com"
+  github: "https://github.com/yourusername"
+  linkedin: "https://linkedin.com/in/yourprofile"
+
+# Attachments
+attachments:
+  resume:
+    path: "data/resume.pdf"
+    required: true
+  cover_letter:
+    path: "data/cover_letter.pdf"
+    required: false
+  portfolio:
+    path: "data/portfolio.pdf"
+    required: false
+
+# Email Sending Settings
+sending:
+  rate_limit: 20  # emails per hour
+  retry_attempts: 3
+  retry_delay: 300  # seconds
+  max_daily_limit: 100
+  time_window:
+    start: "09:00"  # 24-hour format
+    end: "17:00"
+  days_of_week:
+    - "Monday"
+    - "Tuesday"
+    - "Wednesday"
+    - "Thursday"
+    - "Friday"
+
+# Personalization Settings
+personalization:
+  company_research: true  # Include company-specific information
+  position_match: true    # Highlight relevant experience
+  skill_match: true      # Emphasize matching skills
+  culture_fit: true      # Include culture fit elements
+  achievements: true     # Include relevant achievements
+
+# Follow-up Settings
+follow_up:
+  enabled: true
+  initial_wait_days: 7
+  max_attempts: 2
+  reminder_interval_days: 5
+  templates:
+    first:
+      path: "templates/email_templates/follow_up_1.html"
+    second:
+      path: "templates/email_templates/follow_up_2.html"
+
+# Tracking
+tracking:
+  enabled: true
+  pixel_tracking: false  # Some email providers block pixel tracking
+  link_tracking: true
+  open_tracking: true
+  click_tracking: true
+
+# Signature
+signature:
+  html_path: "templates/email_templates/signature.html"
+  text_path: "templates/email_templates/signature.txt"
+  include_social_links: true
+  include_portfolio: true
+
+# Error Handling
+error_handling:
+  notify_on_error: true
+  error_recipient: "your.email@example.com"
+  max_retries: 3
+  backup_smtp_server:
+    host: "backup-smtp.example.com"
+    port: 587
+    username: "backup_user"
+    password: "backup_pass"
+
+# Testing
+testing:
+  enabled: false
+  test_recipient: "test@example.com"
+  send_test_email: false
+  validate_templates: true
+  check_attachments: true 

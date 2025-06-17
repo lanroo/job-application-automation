@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            margin-bottom: 20px;
+        }
+        .content {
+            margin-bottom: 30px;
+        }
+        .skills {
+            margin: 20px 0;
+        }
+        .skills ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .skills li {
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 3px;
+        }
+        .signature {
+            margin-top: 30px;
+            border-top: 1px solid #dddddd;
+            padding-top: 20px;
+        }
+        .social-links {
+            margin-top: 15px;
+        }
+        .social-links a {
+            color: #0066cc;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            Dear Hiring Manager,
+        </div>
+        
+        <div class="content">
+            <p>
+                I am writing to express my strong interest in the {position} position at {company}. 
+                As a passionate developer with experience in modern web technologies, I believe I would 
+                be a valuable addition to your team.
+            </p>
+            
+            <p>
+                I was particularly excited to see that this role aligns perfectly with my technical expertise. 
+                My experience includes:
+            </p>
+            
+            <div class="skills">
+                <ul>
+                    {%- for skill in matching_skills %}
+                    <li>{{ skill }}</li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            
+            <p>
+                With {years_experience} years of experience in software development, I have successfully 
+                delivered numerous projects using these technologies. You can find examples of my work:
+            </p>
+            
+            <ul>
+                <li>Portfolio: <a href="{portfolio_link}">{portfolio_link}</a></li>
+                <li>GitHub: <a href="{github_link}">{github_link}</a></li>
+            </ul>
+            
+            <p>
+                I am particularly drawn to {company} because of your innovative approach to technology 
+                and your commitment to [research company values/recent achievements to personalize]. 
+                I am confident that my technical skills and passion for creating high-quality software 
+                would make me a strong contributor to your team.
+            </p>
+            
+            <p>
+                I have attached my resume for your review and would welcome the opportunity to discuss 
+                how I can contribute to {company}'s continued success.
+            </p>
+            
+            <p>
+                Thank you for considering my application. I look forward to the possibility of discussing 
+                this opportunity with you in detail.
+            </p>
+        </div>
+        
+        <div class="signature">
+            <p>
+                Best regards,<br>
+                {sender_name}<br>
+                {sender_title}
+            </p>
+            
+            <div class="social-links">
+                <a href="{linkedin_link}">LinkedIn</a>
+                <a href="{github_link}">GitHub</a>
+                <a href="{portfolio_link}">Portfolio</a>
+                <br>
+                {sender_phone} | {sender_email}
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

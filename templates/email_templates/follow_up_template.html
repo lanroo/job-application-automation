@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            margin-bottom: 20px;
+        }
+        .content {
+            margin-bottom: 30px;
+        }
+        .achievements {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        .signature {
+            margin-top: 30px;
+            border-top: 1px solid #dddddd;
+            padding-top: 20px;
+        }
+        .social-links {
+            margin-top: 15px;
+        }
+        .social-links a {
+            color: #0066cc;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            Dear Hiring Manager,
+        </div>
+        
+        <div class="content">
+            <p>
+                I hope this email finds you well. I am writing to follow up on my application for the 
+                {position} position at {company}, which I submitted on {original_application_date}.
+            </p>
+            
+            <p>
+                I remain very enthusiastic about the opportunity to join {company} and contribute to 
+                your team. Since my application, I have:
+            </p>
+            
+            <ul class="achievements">
+                {%- for achievement in additional_achievements %}
+                <li>{{ achievement }}</li>
+                {%- endfor %}
+            </ul>
+            
+            <p>
+                I would greatly appreciate any update you can provide regarding the status of my application. 
+                I am available for an interview at your convenience and would welcome the opportunity to 
+                discuss how my skills and experience align with your needs.
+            </p>
+            
+            <p>
+                Thank you for your time and consideration. I look forward to hearing from you.
+            </p>
+        </div>
+        
+        <div class="signature">
+            <p>
+                Best regards,<br>
+                {sender_name}<br>
+                {sender_title}
+            </p>
+            
+            <div class="social-links">
+                <a href="{linkedin_link}">LinkedIn</a>
+                <a href="{github_link}">GitHub</a>
+                <a href="{portfolio_link}">Portfolio</a>
+                <br>
+                {sender_phone} | {sender_email}
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

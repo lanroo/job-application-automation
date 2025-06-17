@@ -1,0 +1,147 @@
+# Job Filtering Configuration
+
+# Technology Requirements
+technologies:
+  required:
+    - React
+    - TypeScript
+    - JavaScript
+  preferred:
+    - Vite
+    - Next.js
+    - Node.js
+    - GraphQL
+    - REST
+    - AWS
+    - Docker
+  optional:
+    - Python
+    - Go
+    - Rust
+    - MongoDB
+    - PostgreSQL
+    - Redis
+    - Kubernetes
+  min_required_match: 2  # Minimum number of required technologies that must match
+  min_preferred_match: 1  # Minimum number of preferred technologies that must match
+
+# Experience Level
+experience_levels:
+  - Junior
+  - Mid-level
+  - Senior
+  min_years: 0
+  max_years: 5
+
+# Location Preferences
+locations:
+  countries:
+    - United States
+    - Canada
+    - United Kingdom
+    - Germany
+    - Netherlands
+    - Australia
+  cities:
+    - San Francisco
+    - New York
+    - London
+    - Berlin
+    - Amsterdam
+    - Sydney
+  remote:
+    required: true
+    types:
+      - "fully remote"
+      - "remote-first"
+      - "hybrid"
+
+# Salary Requirements
+salary:
+  min_annual_usd: 80000
+  max_annual_usd: 150000
+  preferred_currency: "USD"
+  require_salary_listed: false  # If true, skip jobs without salary info
+
+# Company Preferences
+company:
+  preferred_types:
+    - Startup
+    - Tech Company
+    - Enterprise
+  preferred_sizes:
+    - "11-50"
+    - "51-200"
+    - "201-500"
+    - "501-1000"
+    - "1001-5000"
+  industries:
+    - "Software Development"
+    - "Information Technology"
+    - "Internet"
+    - "Computer Software"
+    - "Financial Technology"
+
+# Contract Type
+contract_types:
+  - Full-time
+  - Contract
+  min_contract_months: 6
+
+# Exclusion Criteria
+exclusions:
+  keywords:
+    - "unpaid"
+    - "internship"
+    - "volunteer"
+    - "10+ years required"
+    - "15+ years experience"
+    - "principal"
+    - "director"
+    - "head of"
+    - "PhD required"
+    - "master's degree required"
+  companies:
+    - "Specific Company to Avoid 1"
+    - "Specific Company to Avoid 2"
+  titles:
+    - "Sales"
+    - "Marketing"
+    - "Support"
+    - "Customer Service"
+
+# Application History
+history:
+  exclude_previously_applied: true
+  exclude_companies_applied: true
+  min_days_between_applications: 90
+  max_applications_per_company: 3
+
+# Scoring System
+scoring:
+  technology_match:
+    required: 40
+    preferred: 20
+    optional: 10
+  location_match: 15
+  salary_match: 10
+  company_match: 10
+  remote_work: 15
+  recent_posting: 10  # Posted within last 7 days
+  min_total_score: 60  # Minimum score to consider the job
+
+# Date Restrictions
+date_restrictions:
+  max_posting_age_days: 30
+  prefer_recent_days: 7
+
+# Language Requirements
+language:
+  required:
+    - "English"
+  preferred:
+    - "Portuguese"
+    - "Spanish"
+  exclude_if_required:
+    - "Mandarin"
+    - "Japanese" 
