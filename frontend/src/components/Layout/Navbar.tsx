@@ -19,12 +19,14 @@ import {
   Work as WorkIcon,
   Dashboard as DashboardIcon,
   Person as PersonIcon,
+  AutoAwesome as AutoAwesomeIcon,
 } from '@mui/icons-material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 const pages = [
   { name: 'Dashboard', path: '/', icon: <DashboardIcon /> },
   { name: 'Jobs', path: '/jobs', icon: <WorkIcon /> },
+  { name: 'AI Assistant', path: '/ai-assistant', icon: <AutoAwesomeIcon /> },
 ];
 
 export const Navbar = () => {

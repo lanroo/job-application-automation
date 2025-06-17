@@ -1,5 +1,5 @@
 export type JobStatus = 'new' | 'applied' | 'interviewing' | 'accepted' | 'rejected';
-export type JobSource = 'LinkedIn' | 'Google Jobs' | 'Manual';
+export type JobSource = 'LinkedIn' | 'Google Jobs' | 'Indeed' | 'Wellfound' | 'Manual';
 
 export interface Job {
   id: string;
@@ -10,6 +10,9 @@ export interface Job {
   url: string;
   status: JobStatus;
   source: JobSource;
+  posted_date: string;
+  salary_range?: string;
+  technologies: string[];
   created_at: string;
   updated_at: string;
 }
@@ -19,18 +22,22 @@ export interface JobStats {
   applied: number;
   interviewing: number;
   success_rate: number;
+  companies_reached: number;
+  locations: number;
 }
 
 export interface Activity {
   id: string;
+  type: 'application' | 'response' | 'interview' | 'offer';
   message: string;
-  status: JobStatus;
-  timestamp: string;
+  created_at: string;
 }
 
 export interface JobFilters {
-  status?: JobStatus;
-  company?: string;
+  query?: string;
   location?: string;
-  source?: JobSource;
+  technologies?: string[];
+  remote_only?: boolean;
+  page?: number;
+  per_page?: number;
 } 

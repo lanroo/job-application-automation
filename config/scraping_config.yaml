@@ -6,14 +6,29 @@ global:
   request_timeout: 30  # seconds
   retry_attempts: 3
   retry_delay: 5  # seconds between retries
-  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  random_delay: true  # Adiciona delays aleatórios entre requisições
+  delay_range:
+    min: 2  # segundos
+    max: 8  # segundos
+
+# Browser Settings
+browser:
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15"
+  cookies_enabled: true
+  cookies_path: "data/cookies"
+  rotate_user_agents: true
 
 # LinkedIn Settings
 linkedin:
   enabled: true
   base_url: "https://www.linkedin.com/jobs/search"
-  rate_limit: 60  # requests per minute
-  search_radius: 50  # km
+  rate_limit: 20  # Reduzido para evitar bloqueios
+  search_radius: 50
+  session_duration: 1800  # 30 minutos
   job_types:
     - "full-time"
     - "contract"
@@ -31,20 +46,22 @@ linkedin:
 indeed:
   enabled: true
   base_url: "https://www.indeed.com/jobs"
-  rate_limit: 30  # requests per minute
-  search_radius: 50  # km
+  rate_limit: 15  # Reduzido para evitar bloqueios
+  search_radius: 50
+  api_enabled: true  # Usar API oficial quando possível
   job_types:
     - "fulltime"
     - "contract"
     - "remote"
-  sort_by: "date"  # date, relevance
-  age: 14  # maximum job age in days
+  sort_by: "date"
+  age: 14
 
 # Wellfound (AngelList) Settings
 wellfound:
   enabled: true
   base_url: "https://wellfound.com/jobs"
-  rate_limit: 40  # requests per minute
+  rate_limit: 20  # Reduzido para evitar bloqueios
+  api_enabled: true  # Usar API oficial
   job_types:
     - "full-time"
     - "contract"
@@ -60,8 +77,9 @@ wellfound:
 google_jobs:
   enabled: true
   base_url: "https://www.google.com/jobs"
-  rate_limit: 20  # requests per minute
-  search_type: "all"  # all, recent
+  rate_limit: 10  # Reduzido para evitar bloqueios
+  search_type: "all"
+  use_rss: true  # Usar feeds RSS quando disponível
   job_types:
     - "FULL_TIME"
     - "CONTRACTOR"
@@ -78,39 +96,86 @@ google_jobs:
 # Custom Company Career Pages
 custom_sources:
   enabled: true
+  use_api: true  # Tentar usar APIs oficiais quando disponível
   companies:
     spotify:
       enabled: true
       base_url: "https://www.spotify.com/us/jobs"
-      rate_limit: 10
+      api_url: "https://api.spotify.com/v1/jobs"  # Se disponível
+      rate_limit: 5
     nubank:
       enabled: true
       base_url: "https://nubank.com.br/careers"
-      rate_limit: 10
+      api_url: "https://api.nubank.com.br/careers"  # Se disponível
+      rate_limit: 5
     stripe:
       enabled: true
       base_url: "https://stripe.com/jobs"
-      rate_limit: 10
+      api_url: "https://api.stripe.com/v1/jobs"  # Se disponível
+      rate_limit: 5
 
-# Proxy Settings (optional)
+# Proxy Settings
 proxy:
-  enabled: false
-  type: "http"  # http, socks5
-  host: "proxy.example.com"
-  port: 8080
-  username: "proxy_user"
-  password: "proxy_pass"
+  enabled: true
+  rotation_enabled: true  # Rotacionar proxies
+  type: "http"
+  providers:
+    - name: "luminati"
+      enabled: true
+      pool_size: 10
+      country: "BR"
+    - name: "brightdata"
+      enabled: true
+      pool_size: 10
+      country: "BR"
+  rotation_interval: 300  # Trocar proxy a cada 5 minutos
+  test_url: "https://api.ipify.org?format=json"  # URL para testar proxies
 
-# Browser Automation Settings (for JavaScript-rendered sites)
+# Browser Automation Settings
 selenium:
   enabled: true
-  browser: "chrome"  # chrome, firefox
+  browser: "chrome"
   headless: true
-  timeout: 30  # seconds
+  timeout: 30
   window_size: "1920x1080"
   download_path: "data/downloads"
   chrome_options:
     - "--no-sandbox"
     - "--disable-dev-shm-usage"
     - "--disable-gpu"
-    - "--disable-extensions" 
+    - "--disable-extensions"
+    - "--disable-notifications"
+    - "--disable-infobars"
+    - "--disable-dev-shm-usage"
+    - "--disable-browser-side-navigation"
+    - "--disable-features=site-per-process"
+  stealth_mode: true  # Adiciona medidas anti-detecção
+  extensions:
+    - "uBlock Origin"  # Bloqueia anúncios que podem atrapalhar o scraping
+
+# Cache Settings
+cache:
+  enabled: true
+  backend: "redis"  # redis ou filesystem
+  ttl: 3600  # 1 hora
+  compress: true
+  path: "data/cache"
+
+# Rate Limiting
+rate_limiting:
+  enabled: true
+  backend: "redis"
+  strategy: "token_bucket"
+  fallback_strategy: "fixed_window"
+
+# Error Handling
+error_handling:
+  max_retries: 3
+  backoff_factor: 2
+  retry_statuses:
+    - 429  # Too Many Requests
+    - 503  # Service Unavailable
+  retry_exceptions:
+    - "ConnectionError"
+    - "TimeoutError"
+    - "ProxyError" 

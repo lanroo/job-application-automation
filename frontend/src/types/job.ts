@@ -2,21 +2,30 @@ export interface Job {
   id: string;
   title: string;
   company: string;
-  location: string;
   description: string;
-  salary?: string;
-  url: string;
-  source: 'LinkedIn' | 'Google';
-  status: 'new' | 'applied' | 'interviewing' | 'accepted' | 'rejected';
-  created_at: string;
-  updated_at: string;
+  location: string;
+  type: string;  // remote, onsite, hybrid
+  salary_range?: string;
+  technologies: string[];
+  requirements: string[];
+  source: string;  // linkedin, indeed, wellfound
+  posted_date: string;
+  status: 'new' | 'applied' | 'interviewing' | 'rejected' | 'accepted';
+  url?: string;
+}
+
+export interface JobsResponse {
+  jobs: Job[];
+  total: number;
+  page: number;
+  pageSize: number;
 }
 
 export interface JobFilters {
   query?: string;
   location?: string;
-  source?: Job['source'];
-  status?: Job['status'];
+  technologies?: string[];
+  remote_only?: boolean;
   page?: number;
-  limit?: number;
+  per_page?: number;
 } 

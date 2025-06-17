@@ -1,51 +1,55 @@
 import { api } from './api';
-import type { Job, JobFilters } from '../types/job';
+import type { Job, JobsResponse } from '../types/job';
 import type { JobStats, RecentActivity, ScrapersStatusData } from '../hooks/useJobs';
 
-export const jobService = {
-  // Buscar todos os jobs com filtros opcionais
-  getJobs: async (filters?: JobFilters) => {
-    const { data } = await api.get<Job[]>('/jobs', { params: filters });
-    return data;
-  },
+export interface JobFilters {
+  query?: string;
+  location?: string;
+  page?: number;
+  pageSize?: number;
+}
 
-  // Buscar um job específico
-  getJob: async (id: string) => {
-    const { data } = await api.get<Job>(`/jobs/${id}`);
-    return data;
-  },
+class JobService {
+  async getJobs(filters: JobFilters = {}): Promise<JobsResponse> {
+    const response = await api.get<JobsResponse>('/jobs', {
+      params: filters
+    });
+    return response.data;
+  }
 
-  // Buscar estatísticas dos jobs
-  getStats: async () => {
-    const { data } = await api.get<JobStats>('/jobs/stats');
-    return data;
-  },
+  async getJob(id: string): Promise<Job> {
+    const response = await api.get<Job>(`/jobs/${id}`);
+    return response.data;
+  }
 
-  // Atualizar status de um job
-  updateJobStatus: async (id: string, status: Job['status']) => {
-    const { data } = await api.patch<Job>(`/jobs/${id}/status`, { status });
-    return data;
-  },
+  async saveJob(job: Omit<Job, 'id'>): Promise<Job> {
+    const response = await api.post<Job>('/jobs', job);
+    return response.data;
+  }
 
-  // Adicionar um novo job manualmente
-  createJob: async (job: Omit<Job, 'id'>) => {
-    const { data } = await api.post<Job>('/jobs', job);
-    return data;
-  },
+  async updateJob(id: string, job: Partial<Job>): Promise<Job> {
+    const response = await api.put<Job>(`/jobs/${id}`, job);
+    return response.data;
+  }
 
-  // Excluir um job
-  deleteJob: async (id: string) => {
+  async deleteJob(id: string): Promise<void> {
     await api.delete(`/jobs/${id}`);
-  },
+  }
 
-  // Buscar atividades recentes
-  getRecentActivity: async () => {
-    const { data } = await api.get<RecentActivity[]>('/jobs/recent-activity');
-    return data;
-  },
+  async getStats(): Promise<JobStats> {
+    const response = await api.get<JobStats>('/jobs/stats');
+    return response.data;
+  }
 
-  getScrapersStatus: async () => {
-    const { data } = await api.get<ScrapersStatusData>('/scrapers/status');
-    return data;
-  },
-}; 
+  async getRecentActivity(): Promise<RecentActivity[]> {
+    const response = await api.get<RecentActivity[]>('/jobs/recent-activity');
+    return response.data;
+  }
+
+  async getScrapersStatus(): Promise<ScrapersStatusData> {
+    const response = await api.get<ScrapersStatusData>('/scrapers/status');
+    return response.data;
+  }
+}
+
+export const jobService = new JobService(); 

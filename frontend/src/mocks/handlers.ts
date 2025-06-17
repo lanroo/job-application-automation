@@ -32,10 +32,57 @@ const jobs: Job[] = [
     url: 'https://example.com/job/1',
     source: 'LinkedIn',
     status: 'new',
+    technologies: ['React', 'TypeScript', 'Next.js'],
+    salary_range: 'R$ 8.000 - R$ 12.000',
+    posted_date: new Date(Date.now() - 86400000).toISOString(), // 1 day ago
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
-  // Add more mock jobs as needed
+  {
+    id: '2',
+    title: 'Full Stack Developer',
+    company: 'StartupXYZ',
+    location: 'Remote',
+    description: 'Join our fast-growing startup...',
+    url: 'https://example.com/job/2',
+    source: 'Wellfound',
+    status: 'new',
+    technologies: ['Node.js', 'React', 'MongoDB'],
+    salary_range: 'R$ 10.000 - R$ 15.000',
+    posted_date: new Date(Date.now() - 172800000).toISOString(), // 2 days ago
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Senior Backend Engineer',
+    company: 'BigTech Inc',
+    location: 'Hybrid - Rio de Janeiro',
+    description: 'Looking for a senior backend engineer...',
+    url: 'https://example.com/job/3',
+    source: 'Indeed',
+    status: 'new',
+    technologies: ['Java', 'Spring Boot', 'AWS'],
+    salary_range: 'R$ 15.000 - R$ 20.000',
+    posted_date: new Date(Date.now() - 259200000).toISOString(), // 3 days ago
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'DevOps Engineer',
+    company: 'CloudTech Solutions',
+    location: 'Remote',
+    description: 'Join our DevOps team...',
+    url: 'https://example.com/job/4',
+    source: 'Google Jobs',
+    status: 'new',
+    technologies: ['Kubernetes', 'Docker', 'AWS', 'Terraform'],
+    salary_range: 'R$ 12.000 - R$ 18.000',
+    posted_date: new Date(Date.now() - 345600000).toISOString(), // 4 days ago
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
 ];
 
 const recentActivity: RecentActivity[] = [
@@ -77,6 +124,16 @@ const scrapersStatus: ScrapersStatusData = {
     status: 'idle',
     jobs_found: 32,
     last_run: new Date(Date.now() - 3600000).toISOString(),
+  },
+  indeed: {
+    status: 'idle',
+    jobs_found: 28,
+    last_run: new Date(Date.now() - 5400000).toISOString(),
+  },
+  wellfound: {
+    status: 'idle',
+    jobs_found: 15,
+    last_run: new Date(Date.now() - 6300000).toISOString(),
   },
   email_discovery: {
     status: 'idle',

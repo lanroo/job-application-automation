@@ -1,0 +1,88 @@
+# Configurações de IA para Automação de Candidaturas
+
+# Configurações do Modelo de IA
+ai_model:
+  provider: "google"  # google para Gemini, openai para GPT
+  model: "gemini-pro"  # modelo gratuito do Google
+  api_key: ""  # Sua chave do Google (gratuita até certo limite)
+  
+  # Limites Gratuitos do Gemini
+  free_tier:
+    requests_per_minute: 60
+    tokens_per_minute: 60000  # Bem generoso
+    daily_limit: true        # Monitora para não exceder limite gratuito
+
+  # Personalização de Documentos
+  customization:
+    enabled: true
+    features:
+      - adaptar_curriculo: true  # Adapta seu CV para cada vaga
+      - gerar_carta: true        # Gera carta de apresentação
+      - analise_empresa: true    # Analisa a empresa e sua cultura
+      - highlight_skills: true   # Destaca habilidades relevantes
+
+  # Análise de Vagas
+  job_analysis:
+    enabled: true
+    features:
+      - match_score: true        # Calcula compatibilidade com seu perfil
+      - salary_estimate: true    # Estima faixa salarial quando não informada
+      - culture_fit: true       # Avalia adequação cultural
+      - growth_potential: true   # Avalia potencial de crescimento
+
+  # Otimização de Busca
+  search_optimization:
+    enabled: true
+    features:
+      - keyword_expansion: true  # Expande palavras-chave de busca
+      - skill_mapping: true     # Mapeia habilidades relacionadas
+      - company_research: true  # Pesquisa sobre a empresa
+
+  # Automação de Respostas
+  response_automation:
+    enabled: true
+    features:
+      - email_replies: true     # Gera respostas para emails
+      - follow_up: true        # Gera emails de follow-up
+      - interview_prep: true   # Prepara para entrevistas
+
+# Configurações de Prompt (otimizados para Gemini)
+prompts:
+  cv_adaptation: |
+    Analise a vaga e adapte o currículo para destacar:
+    1. Experiências mais relevantes
+    2. Habilidades técnicas requisitadas
+    3. Soft skills valorizadas
+    4. Projetos relacionados
+
+  cover_letter: |
+    Gere uma carta de apresentação que:
+    1. Demonstre pesquisa sobre a empresa
+    2. Conecte suas experiências com a vaga
+    3. Mostre entusiasmo genuíno
+    4. Mantenha tom profissional e pessoal
+
+  company_research: |
+    Analise a empresa focando em:
+    1. Cultura e valores
+    2. Tecnologias utilizadas
+    3. Produtos/serviços
+    4. Oportunidades de crescimento
+
+# Configurações de Análise
+analysis:
+  min_confidence_score: 0.8    # Confiança mínima para ações automáticas
+  max_applications_day: 10     # Limite de aplicações por dia
+  required_research_depth: 0.7  # Profundidade de pesquisa necessária
+
+# Integrações Gratuitas
+integrations:
+  linkedin_scraping: true     # Usa web scraping em vez da API
+  github_public: true         # Analisa repositórios públicos
+  portfolio_scan: true        # Analisa seu portfólio
+
+# Feedback Loop
+feedback:
+  collect_responses: true    # Coleta respostas das empresas
+  improve_strategy: true     # Ajusta estratégia baseado em feedback
+  success_analysis: true     # Analisa padrões de sucesso 
