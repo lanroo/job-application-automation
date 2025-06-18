@@ -1,123 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { Container, Typography, Card, CardContent, Grid, Chip, Box } from '@mui/material';
+import React, { useState } from 'react';
 import { useJobs } from '../../hooks/useJobs';
 import { Job } from '../../types/job';
+import { JobDetails } from '../../components/Jobs/JobDetails';
 import { JobAIAssistant } from '../../components/AI/JobAIAssistant';
+import { DataGrid, GridColDef } from '@mui/x-data-grid';
+import { Chip } from '@mui/material';
 
 export const Jobs: React.FC = () => {
   const { jobs, loading, error } = useJobs();
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
 
-  if (loading) return <Typography>Carregando...</Typography>;
-  if (error) return <Typography color="error">{error}</Typography>;
+  const columns: GridColDef[] = [
+    { 
+      field: 'title', 
+      headerName: 'Título', 
+      flex: 1,
+      minWidth: 200 
+    },
+    { 
+      field: 'company', 
+      headerName: 'Empresa', 
+      flex: 1,
+      minWidth: 150 
+    },
+    {
+      field: 'technologies',
+      headerName: 'Tecnologias',
+      flex: 1,
+      minWidth: 200,
+      renderCell: (params) => (
+        <div className="flex gap-1 overflow-x-auto py-2">
+          {params.value.map((tech: string) => (
+            <Chip
+              key={tech}
+              label={tech}
+              size="small"
+              sx={{ 
+                backgroundColor: '#EFF6FF',
+                color: '#2563EB',
+                '&:hover': {
+                  backgroundColor: '#DBEAFE'
+                }
+              }}
+            />
+          ))}
+        </div>
+      ),
+    },
+    { 
+      field: 'location', 
+      headerName: 'Localização', 
+      flex: 1,
+      minWidth: 150 
+    },
+    { 
+      field: 'type', 
+      headerName: 'Tipo', 
+      width: 130 
+    },
+    {
+      field: 'salary_range',
+      headerName: 'Faixa Salarial',
+      flex: 1,
+      minWidth: 150,
+      renderCell: (params) => (
+        <span className="text-blue-600 font-medium">
+          {params.value || 'Não informado'}
+        </span>
+      ),
+    },
+  ];
+
+  if (error) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-red-600">{error.toString()}</div>
+      </div>
+    );
+  }
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Typography variant="h4" gutterBottom>
-        Vagas Disponíveis
-      </Typography>
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold text-gray-900 mb-8">Vagas Disponíveis</h1>
 
-      <Grid container spacing={3}>
-        {/* Lista de Vagas */}
-        <Grid item xs={12} md={6}>
-          {jobs.map((job) => (
-            <Card 
-              key={job.id} 
-              sx={{ 
-                mb: 2, 
-                cursor: 'pointer',
-                bgcolor: selectedJob?.id === job.id ? 'action.selected' : 'background.paper'
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Tabela de Vagas */}
+        <div className="bg-white rounded-lg shadow">
+          <div style={{ height: 600 }}>
+            <DataGrid
+              rows={jobs}
+              columns={columns}
+              loading={loading}
+              disableRowSelectionOnClick
+              onRowClick={(params) => setSelectedJob(params.row as Job)}
+              sx={{
+                border: 'none',
+                '& .MuiDataGrid-row': {
+                  cursor: 'pointer',
+                  '&:hover': {
+                    backgroundColor: '#F9FAFB'
+                  },
+                  '&.Mui-selected': {
+                    backgroundColor: '#EFF6FF',
+                    '&:hover': {
+                      backgroundColor: '#DBEAFE'
+                    }
+                  }
+                }
               }}
-              onClick={() => setSelectedJob(job)}
-            >
-              <CardContent>
-                <Typography variant="h6">{job.title}</Typography>
-                <Typography color="textSecondary" gutterBottom>
-                  {job.company}
-                </Typography>
-                
-                <Box sx={{ mb: 1 }}>
-                  {job.technologies.map((tech) => (
-                    <Chip 
-                      key={tech} 
-                      label={tech} 
-                      size="small" 
-                      sx={{ mr: 0.5, mb: 0.5 }} 
-                    />
-                  ))}
-                </Box>
-
-                <Typography variant="body2" color="textSecondary">
-                  {job.location} • {job.type}
-                </Typography>
-                
-                {job.salary_range && (
-                  <Typography variant="body2" color="primary">
-                    {job.salary_range}
-                  </Typography>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </Grid>
+            />
+          </div>
+        </div>
 
         {/* Detalhes da Vaga e IA */}
-        <Grid item xs={12} md={6}>
+        <div className="space-y-8">
           {selectedJob ? (
             <>
-              <Card>
-                <CardContent>
-                  <Typography variant="h5" gutterBottom>
-                    {selectedJob.title}
-                  </Typography>
-                  
-                  <Typography color="textSecondary" gutterBottom>
-                    {selectedJob.company}
-                  </Typography>
-
-                  <Box sx={{ mb: 2 }}>
-                    {selectedJob.technologies.map((tech) => (
-                      <Chip 
-                        key={tech} 
-                        label={tech} 
-                        size="small" 
-                        sx={{ mr: 0.5, mb: 0.5 }} 
-                      />
-                    ))}
-                  </Box>
-
-                  <Typography variant="body1" paragraph>
-                    {selectedJob.description}
-                  </Typography>
-
-                  <Typography variant="subtitle1" gutterBottom>
-                    Requisitos:
-                  </Typography>
-                  <ul>
-                    {selectedJob.requirements.map((req, index) => (
-                      <li key={index}>
-                        <Typography variant="body2">{req}</Typography>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {selectedJob.salary_range && (
-                    <Typography variant="subtitle1" color="primary" gutterBottom>
-                      Faixa Salarial: {selectedJob.salary_range}
-                    </Typography>
-                  )}
-
-                  <Typography variant="body2" color="textSecondary">
-                    Localização: {selectedJob.location}
-                  </Typography>
-                  
-                  <Typography variant="body2" color="textSecondary">
-                    Tipo: {selectedJob.type}
-                  </Typography>
-                </CardContent>
-              </Card>
-
-              {/* Componente do Assistente IA */}
+              <JobDetails job={selectedJob} />
               <JobAIAssistant
                 jobTitle={selectedJob.title}
                 company={selectedJob.company}
@@ -126,12 +125,12 @@ export const Jobs: React.FC = () => {
               />
             </>
           ) : (
-            <Typography variant="subtitle1" color="textSecondary">
+            <div className="bg-white rounded-lg shadow p-6 text-center text-gray-500">
               Selecione uma vaga para ver mais detalhes
-            </Typography>
+            </div>
           )}
-        </Grid>
-      </Grid>
-    </Container>
+        </div>
+      </div>
+    </div>
   );
 }; 

@@ -1,9 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { jobService, type Job, type JobFilters, type JobStats } from '../services/jobService';
 import axios from 'axios';
-import type { Activity } from '../types/api';
-import { api } from '../services/api';
-import type { JobsResponse } from '../types/job';
 
 // Keys para o cache do React Query
 const JOBS_KEY = 'jobs';
@@ -21,10 +17,11 @@ export interface Job {
   location: string;
   description: string;
   url: string;
-  source: string; // Indica de qual plataforma a vaga veio
+  source: string;
   posted_date: string;
   salary_range?: string;
   technologies: string[];
+  status?: string;
 }
 
 export interface JobsResponse {
@@ -60,7 +57,10 @@ interface UseJobsParams {
 export const useJobs = (filters?: JobFilters): UseJobsResult => {
   const { data, isLoading, error, refetch } = useQuery<JobsResponse, Error>({
     queryKey: ['jobs', filters],
-    queryFn: () => jobService.getJobs(filters),
+    queryFn: async () => {
+      const response = await api.get('/jobs', { params: filters });
+      return response.data;
+    },
   });
 
   return {
@@ -87,6 +87,9 @@ export interface RecentActivity {
   company: string;
   date: string;
   description: string;
+  message: string;
+  timestamp: string;
+  status: 'new' | 'processed';
 }
 
 export interface ScrapersStatusData {
@@ -95,12 +98,12 @@ export interface ScrapersStatusData {
     lastRun: string;
     jobsFound: number;
   };
-  indeed: {
+  google: {
     status: 'running' | 'stopped' | 'error';
     lastRun: string;
     jobsFound: number;
   };
-  wellfound: {
+  email_discovery: {
     status: 'running' | 'stopped' | 'error';
     lastRun: string;
     jobsFound: number;
@@ -121,14 +124,20 @@ export function useScrapersStatus() {
 export const useJobStats = () => {
   return useQuery<JobStats>({
     queryKey: ['jobStats'],
-    queryFn: () => jobService.getStats(),
+    queryFn: async () => {
+      const response = await api.get('/jobs/stats');
+      return response.data;
+    },
   });
 };
 
 export const useRecentActivity = () => {
   return useQuery<RecentActivity[]>({
     queryKey: ['recentActivity'],
-    queryFn: () => jobService.getRecentActivity(),
+    queryFn: async () => {
+      const response = await api.get('/jobs/activity');
+      return response.data;
+    },
   });
 };
 
@@ -147,10 +156,11 @@ export function useUpdateJobStatus() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: Job['status'] }) =>
-      jobService.updateJobStatus(id, status),
+    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+      const response = await api.patch(`/jobs/${id}/status`, { status });
+      return response.data;
+    },
     onSuccess: () => {
-      // Invalidar queries para atualizar os dados
       queryClient.invalidateQueries({ queryKey: [JOBS_KEY] });
       queryClient.invalidateQueries({ queryKey: [JOB_STATS_KEY] });
       queryClient.invalidateQueries({ queryKey: [RECENT_ACTIVITY_KEY] });
@@ -162,8 +172,10 @@ export function useCreateJob() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (job: Omit<Job, 'id' | 'created_at' | 'updated_at'>) =>
-      jobService.createJob(job),
+    mutationFn: async (job: Omit<Job, 'id'>) => {
+      const response = await api.post('/jobs', job);
+      return response.data;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [JOBS_KEY] });
       queryClient.invalidateQueries({ queryKey: [JOB_STATS_KEY] });
@@ -175,7 +187,10 @@ export function useDeleteJob() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) => jobService.deleteJob(id),
+    mutationFn: async (id: string) => {
+      const response = await api.delete(`/jobs/${id}`);
+      return response.data;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [JOBS_KEY] });
       queryClient.invalidateQueries({ queryKey: [JOB_STATS_KEY] });
@@ -198,48 +213,7 @@ export const useSearchJobs = () => {
       return data;
     },
     onSuccess: () => {
-      // Invalidar queries para atualizar os dados
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
-      queryClient.invalidateQueries({ queryKey: ['jobStats'] });
-      queryClient.invalidateQueries({ queryKey: ['recentActivity'] });
-      queryClient.invalidateQueries({ queryKey: ['scrapersStatus'] });
-    },
-  });
-};
-
-interface DiscoverEmailResponse {
-  company: string;
-  email: string;
-  confidence: number;
-}
-
-export const useDiscoverEmail = () => {
-  return useMutation({
-    mutationFn: async (company: string) => {
-      const { data } = await api.post<DiscoverEmailResponse>('/companies/discover-email', { company });
-      return data;
-    },
-  });
-};
-
-interface ApplyToJobResponse {
-  success: boolean;
-  message: string;
-}
-
-export const useApplyToJob = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (jobId: string) => {
-      const { data } = await api.post<ApplyToJobResponse>(`/jobs/${jobId}/apply`);
-      return data;
-    },
-    onSuccess: () => {
-      // Invalidar queries para atualizar os dados
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
-      queryClient.invalidateQueries({ queryKey: ['jobStats'] });
-      queryClient.invalidateQueries({ queryKey: ['recentActivity'] });
+      queryClient.invalidateQueries({ queryKey: [JOBS_KEY] });
     },
   });
 }; 

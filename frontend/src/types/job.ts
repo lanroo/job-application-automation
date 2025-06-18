@@ -7,11 +7,11 @@ export interface Job {
   type: string;  // remote, onsite, hybrid
   salary_range?: string;
   technologies: string[];
-  requirements: string[];
+  requirements?: string;
   source: string;  // linkedin, indeed, wellfound
   posted_date: string;
   status: 'new' | 'applied' | 'interviewing' | 'rejected' | 'accepted';
-  url?: string;
+  url: string;
 }
 
 export interface JobsResponse {

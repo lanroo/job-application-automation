@@ -1,6 +1,45 @@
-import { Grid, Card, CardContent, Typography, Box, useTheme, alpha, CircularProgress, List, ListItem, ListItemText, Button, TextField, Chip, Stack, IconButton, Tooltip, Tab, Tabs } from '@mui/material';
+import React, { useState } from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  Grid,
+  Typography,
+  List,
+  ListItem,
+  ListItemText,
+  Button,
+  IconButton,
+  Tooltip,
+  Tabs,
+  Tab,
+  Stack,
+  alpha,
+  CircularProgress,
+  TextField,
+  Chip,
+} from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 import type { SxProps } from '@mui/system';
+import WorkIcon from '@mui/icons-material/Work';
+import EmailIcon from '@mui/icons-material/Email';
+import BusinessIcon from '@mui/icons-material/Business';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import SendIcon from '@mui/icons-material/Send';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import {
+  TrendingUp as TrendingUpIcon,
+  CheckCircle as CheckCircleIcon,
+  Person as PersonIcon,
+  Search as SearchIcon,
+  AutoAwesome as AutoAwesomeIcon,
+  Settings as SettingsIcon,
+  Refresh as RefreshIcon,
+} from '@mui/icons-material';
+import { format, formatDistanceToNow } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { useJobStats, useRecentActivity, useScrapersStatus } from '../../hooks/useJobs';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -12,25 +51,6 @@ import {
   Tooltip as ChartTooltip,
   Legend,
 } from 'chart.js';
-import {
-  TrendingUp as TrendingUpIcon,
-  Email as EmailIcon,
-  Work as WorkIcon,
-  CheckCircle as CheckCircleIcon,
-  Person as PersonIcon,
-  Search as SearchIcon,
-  Send as SendIcon,
-  AutoAwesome as AutoAwesomeIcon,
-  Settings as SettingsIcon,
-  Refresh as RefreshIcon,
-  Schedule as ScheduleIcon,
-  LocationOn as LocationIcon,
-  Business as BusinessIcon,
-} from '@mui/icons-material';
-import { useJobStats, useRecentActivity, useScrapersStatus } from '../../hooks/useJobs';
-import { format, formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { useState } from 'react';
 import { ResponsivePie } from '@nivo/pie';
 import { ResponsiveLine } from '@nivo/line';
 import { ResponsiveHeatMap } from '@nivo/heatmap';
@@ -142,13 +162,12 @@ const GridItem = ({ children, xs, sm, lg, sx }: GridItemProps) => (
 const ScraperStatusCard = ({ title, count, status, lastRun }: { 
   title: string;
   count: number;
-  status: 'running' | 'idle' | 'error';
+  status: 'running' | 'error' | 'stopped';
   lastRun: string;
 }) => {
   const theme = useTheme();
   const colors = {
     running: theme.palette.info.main,
-    idle: theme.palette.grey[500],
     error: theme.palette.error.main,
   };
 
@@ -441,7 +460,7 @@ export const Dashboard = () => {
           <MetricsCard
             title="Localidades"
             value={stats?.locations || 0}
-            icon={<LocationIcon />}
+            icon={<LocationOnIcon />}
             color={theme.palette.warning.main}
             trend={{ value: 5, isPositive: true }}
           />
@@ -453,25 +472,25 @@ export const Dashboard = () => {
         <Grid item xs={12} md={4}>
           <ScraperStatusCard
             title="LinkedIn"
-            count={scrapersStatus?.linkedin.jobs_found || 0}
-            status={scrapersStatus?.linkedin.status || 'idle'}
-            lastRun={scrapersStatus?.linkedin.last_run || new Date().toISOString()}
+            count={scrapersStatus?.linkedin.jobsFound || 0}
+            status={scrapersStatus?.linkedin.status || 'stopped'}
+            lastRun={scrapersStatus?.linkedin.lastRun || new Date().toISOString()}
           />
         </Grid>
         <Grid item xs={12} md={4}>
           <ScraperStatusCard
             title="Google Jobs"
-            count={scrapersStatus?.google.jobs_found || 0}
-            status={scrapersStatus?.google.status || 'idle'}
-            lastRun={scrapersStatus?.google.last_run || new Date().toISOString()}
+            count={scrapersStatus?.google.jobsFound || 0}
+            status={scrapersStatus?.google.status || 'stopped'}
+            lastRun={scrapersStatus?.google.lastRun || new Date().toISOString()}
           />
         </Grid>
         <Grid item xs={12} md={4}>
           <ScraperStatusCard
             title="Email Discovery"
-            count={scrapersStatus?.email_discovery.jobs_found || 0}
-            status={scrapersStatus?.email_discovery.status || 'idle'}
-            lastRun={scrapersStatus?.email_discovery.last_run || new Date().toISOString()}
+            count={scrapersStatus?.email_discovery.jobsFound || 0}
+            status={scrapersStatus?.email_discovery.status || 'stopped'}
+            lastRun={scrapersStatus?.email_discovery.lastRun || new Date().toISOString()}
           />
         </Grid>
       </Grid>
